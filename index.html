@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ekt2n123 — Builder</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #e8eaf0;
+      --muted: #8b93a7;
+      --accent: #4f8cff;
+      --tag: #22273a;
+      --tg: #229ed9;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f5f6f8;
+        --card: #ffffff;
+        --text: #15181f;
+        --muted: #5d6578;
+        --accent: #2f6fe0;
+        --tag: #e6ebf5;
+        --tg: #1d8cc4;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .container { max-width: 640px; width: 100%; padding: 16px 0; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim { opacity: 0; animation: fadeUp 0.6s ease forwards; }
+    .d1 { animation-delay: 0.1s; }
+    .d2 { animation-delay: 0.25s; }
+    .d3 { animation-delay: 0.4s; }
+    .d4 { animation-delay: 0.55s; }
+    .d5 { animation-delay: 0.7s; }
+
+    h1 { font-size: 2.2rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); margin-bottom: 32px; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tags span {
+      background: var(--tag);
+      color: var(--text);
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: transform 0.2s ease;
+    }
+    .tags span:hover { transform: scale(1.08); }
+
+    .project { padding: 16px 0; border-top: 1px solid var(--tag); }
+    .project:first-of-type { border-top: none; padding-top: 0; }
+    .project h3 { font-size: 1rem; margin-bottom: 4px; }
+    .project p { color: var(--muted); font-size: 0.9rem; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .links a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .links a:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .links a.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .links a.telegram { background: var(--tg); }
+    .links a.telegram::before { content: "✈ "; }
+
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(34, 158, 217, 0.5); }
+      70%  { box-shadow: 0 0 0 12px rgba(34, 158, 217, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 158, 217, 0); }
+    }
+    .links a.telegram { animation: pulse 2s infinite; }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anim, .links a.telegram { animation: none; opacity: 1; }
+      .card, .tags span, .links a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 class="anim d1">Hi, I'm Ekt2n123</h1>
+    <p class="subtitle anim d2">Builder and creator. I turn ideas into working projects.</p>
+
+    <section class="card anim d2">
+      <h2>What I do</h2>
+      <p>I write code, experiment with new tools, and build small projects from idea to working version.</p>
+    </section>
+
+    <section class="card anim d3">
+      <h2>Skills</h2>
+      <div class="tags">
+        <span>Python</span>
+        <span>JavaScript</span>
+        <span>HTML / CSS</span>
+        <span>Git</span>
+        <span>APIs</span>
+      </div>
+    </section>
+
+    <section class="card anim d4">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>Project name 1</h3>
+        <p>Short description: what it does and which technologies were used.</p>
+      </div>
+      <div class="project">
+        <h3>Project name 2</h3>
+        <p>Short description: what it does and which technologies were used.</p>
+      </div>
+    </section>
+
+    <section class="card anim d5">
+      <h2>Contact</h2>
+      <p>Reach me on GitHub, X, or Telegram.</p>
+      <div class="links">
+        <a href="https://t.me/ekt2n" class="telegram" target="_blank" rel="noopener">Telegram channel</a>
+        <a href="https://github.com/ekt2n123" class="secondary" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://x.com/Ekt2n123" class="secondary" target="_blank" rel="noopener">X</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
